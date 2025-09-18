@@ -1,0 +1,78 @@
+<div class="container py-4">
+  <h1 class="text-center mb-4">Listado de Héroes</h1>
+  <hr />
+
+  <div class="row">
+    <!-- Bloque Izquierda: Detalles -->
+    <div class="col-md-6">
+      <div class="card shadow-lg mb-4">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0 text-center">Detalles del Héroe</h4>
+        </div>
+
+        <div class="card-body text-center">
+          <!-- Si hay héroe -->
+          <ng-container *ngIf="selectedHero(); else noHero">
+            <img
+              [src]="selectedHero()?.image"
+              alt="{{ selectedHero()?.name }}"
+              class="img-fluid rounded mb-3"
+              style="max-height: 250px; object-fit: cover;"
+            />
+
+            <dl class="row text-start">
+              <dt class="col-sm-3">Nombre:</dt>
+              <dd class="col-sm-9 fw-bold">{{ selectedHero()?.name }}</dd>
+
+              <dt class="col-sm-3">Edad:</dt>
+              <dd class="col-sm-9">{{ selectedHero()?.age }} años</dd>
+
+              <dt class="col-sm-3">Método:</dt>
+              <dd class="col-sm-9 text-muted">{{ heroDescription() }}</dd>
+
+              <dt class="col-sm-3">Capitalizado:</dt>
+              <dd class="col-sm-9 text-success">{{ selectedHero()?.name | uppercase }}</dd>
+            </dl>
+          </ng-container>
+
+          <!-- Template alternativo -->
+          <ng-template #noHero>
+            <p class="text-muted fs-5">⚡ Selecciona un héroe para ver los detalles</p>
+          </ng-template>
+        </div>
+
+        <div class="card-footer text-center">
+          <button (click)="reset()" class="btn btn-outline-dark">
+            Resetear héroe
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloque Derecha: Listado -->
+    <div class="col-md-6">
+      <h4 class="mb-3">Selecciona un héroe:</h4>
+      <ul class="list-group">
+        <li
+          *ngFor="let hero of heroes()"
+          class="list-group-item d-flex justify-content-between align-items-center list-group-item-action"
+          (click)="selectHero(hero)"
+          [class.active]="hero.name === selectedHero()?.name"
+          style="cursor: pointer;"
+        >
+          <span class="d-flex align-items-center">
+            <img
+              [src]="hero.image"
+              alt="{{ hero.name }}"
+              width="40"
+              height="40"
+              class="rounded-circle me-2 border"
+            />
+            {{ hero.name }}
+          </span>
+          <span class="badge bg-secondary">{{ hero.age }} años</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

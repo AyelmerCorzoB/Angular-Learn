@@ -1,0 +1,52 @@
+<style>
+  nav a.active {
+    color: yellowgreen;
+  }
+</style>
+
+<nav class="navbar navbar-dark bg-dark shadow-sm px-4">
+  <!-- Logo -->
+  <a class="navbar-brand d-flex align-items-center" href="/">
+    <img src="logo.png" alt="Logo" width="120" height="60" class="me-2" />
+  </a>
+
+  <!-- Links alineados a la derecha -->
+  <ul class="navbar-nav d-flex flex-row ms-auto gap-3">
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLink=""
+        >Inicio</a
+      >
+    </li>
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLink="/dragonball"
+        >Dragon ball</a
+      >
+    </li>
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLink="/hero"
+        >Marvel</a
+      >
+    </li>
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLink="/counter"
+        >Contador</a
+      >
+    </li>
+  </ul>
+</nav>
