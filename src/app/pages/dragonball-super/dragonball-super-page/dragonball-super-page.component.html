@@ -1,0 +1,14 @@
+<section class="row">
+  <div class="col-12 col-sm-5">
+
+  <dragonball-character-add
+  (newCharacter)="dragonballService.addCharacter($event)"/>
+  </div>
+
+  <div class="col-10 col-sm-4">
+    <dragonball-character-list
+    listName="Listado de Super"
+    [characters]="dragonballService.characters()"
+    />
+  </div>
+</section>

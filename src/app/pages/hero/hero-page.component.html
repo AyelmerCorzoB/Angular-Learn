@@ -13,13 +13,6 @@
         <div class="card-body text-center">
           <!-- Si hay héroe -->
           <ng-container *ngIf="selectedHero(); else noHero">
-            <img
-              [src]="selectedHero()?.image"
-              alt="{{ selectedHero()?.name }}"
-              class="img-fluid rounded mb-3"
-              style="max-height: 250px; object-fit: cover;"
-            />
-
             <dl class="row text-start">
               <dt class="col-sm-3">Nombre:</dt>
               <dd class="col-sm-9 fw-bold">{{ selectedHero()?.name }}</dd>
@@ -61,13 +54,6 @@
           style="cursor: pointer;"
         >
           <span class="d-flex align-items-center">
-            <img
-              [src]="hero.image"
-              alt="{{ hero.name }}"
-              width="40"
-              height="40"
-              class="rounded-circle me-2 border"
-            />
             {{ hero.name }}
           </span>
           <span class="badge bg-secondary">{{ hero.age }} años</span>

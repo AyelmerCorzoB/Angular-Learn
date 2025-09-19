@@ -1,1 +1,14 @@
 <h1>Contador</h1>
+
+<p class="fs-3">Cantidad: {{ counterSignal() }}</p>
+<div class="d-flex p-2 bd-highlight gap-2">
+  <button
+  class="btn btn-primary "
+  (click)="incrementBy(1)">Sumar ➕</button>
+  <button
+  class="btn btn-primary"
+  (click)="resetCounter()">Reiniciar 🔁</button>
+  <button
+  class="btn btn-primary"
+  (click)="incrementBy(-1)">Restar ➖</button>
+</div>

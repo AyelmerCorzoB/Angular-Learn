@@ -1,12 +1,12 @@
 <!-- Hero Section -->
-<section class="bg-dark text-white text-center p-5 h-100">
+<section class=" text-center p-5 h-100">
   <h1 class="display-4">Wiki-Wiki 😄</h1>
   <p class="lead">
     Listado de personajes de Marvel, Anime, DC y muchos más!! 🎇🎉
   </p>
 </section>
 
-<h3 class="mt-5 p-5">Para empezar dinos cómo te llamas</h3>
+<h3 class="mt-5 p-5 text-center">Para empezar dinos cómo te llamas</h3>
 
 <input
   type="text"
@@ -16,10 +16,10 @@
   (input)="name.set(txtName.value)"
   #txtName
 />
-<hr>
 <input
-  type="text"
-  class="form-control w-50 mx-auto"
+  type="number"
+  max="100"
+  class="form-control w-50 mx-auto mt-2"
   placeholder="Escribe tu edad..."
   [value]="edad()"
   (input)="edad.set(txtEdad.value)"
@@ -29,6 +29,5 @@
   <div class="text-center mt-4">
     <h4>¡Bienvenido/a, {{ name() }}! 🚀</h4>
     <p>Tienes {{ edad() }}!! 🎁</p>
-    <p>Estas viejito</p>
   </div>
 }
